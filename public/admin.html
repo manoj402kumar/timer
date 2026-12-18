@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timer Admin</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="timer-container">
+    <div id="display" class="timer-display" role="timer" aria-label="Remaining time">25:00:00</div>
+    <div class="controls">
+      <button id="startPauseBtn" class="btn-primary" type="button" data-running="false">Start</button>
+      <button id="resetBtn" class="btn-secondary" type="button">Reset</button>
+      <button id="fullscreenBtn" class="btn-secondary" type="button" aria-pressed="false">Full Screen</button>
+    </div>
+  </main>
+  <dialog id="resetConfirmDialog" class="confirm-dialog" aria-labelledby="resetConfirmTitle">
+    <p id="resetConfirmTitle" class="confirm-message">Are you sure you want to reset the timer to 25:00:00?</p>
+    <div class="confirm-actions">
+      <button id="cancelResetBtn" class="btn-secondary" type="button">Cancel</button>
+      <button id="confirmResetBtn" class="btn-danger" type="button">Yes, Reset</button>
+    </div>
+  </dialog>
+  <script type="module" src="/timer-client.js"></script>
+</body>
+</html>

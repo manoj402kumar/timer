@@ -1,0 +1,150 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: #0e0e10;
+}
+
+:fullscreen {
+  background-color: #0e0e10;
+}
+
+body {
+  color: #f4f4f5;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.5rem, 4vh, 3.5rem);
+  max-width: 100%;
+  padding: 2rem;
+}
+
+.timer-display {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: clamp(2.75rem, min(16vw, 38vh), 16rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  user-select: none;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.controls:not(:has(button:not([hidden]))) {
+  display: none;
+}
+
+button[hidden],
+:fullscreen #fullscreenBtn {
+  display: none;
+}
+
+button {
+  min-width: 7.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  border: 1px solid #27272a;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 2px solid #a1a1aa;
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: #27272a;
+  color: #f4f4f5;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #3f3f46;
+  border-color: #52525b;
+}
+
+.btn-primary[data-running="true"] {
+  background-color: #3f3f46;
+  border-color: #71717a;
+}
+
+.btn-secondary {
+  background-color: #18181b;
+  color: #d4d4d8;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #27272a;
+  border-color: #3f3f46;
+  color: #f4f4f5;
+}
+
+.btn-danger {
+  background-color: #7f1d1d;
+  border-color: #991b1b;
+  color: #fef2f2;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #991b1b;
+  border-color: #b91c1c;
+}
+
+.confirm-dialog {
+  margin: auto;
+  padding: 1.5rem;
+  max-width: 24rem;
+  width: calc(100% - 2rem);
+  background-color: #18181b;
+  color: #f4f4f5;
+  border: 1px solid #27272a;
+  border-radius: 0.75rem;
+}
+
+.confirm-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.72);
+}
+
+.confirm-message {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
